@@ -33,7 +33,7 @@ export default function CountdownSlide() {
         className="block h-auto w-full select-none"
       />
 
-      {/* Kotak countdown proporsional di dalam frame atas */}
+      {/* Angka countdown proporsional di dalam frame atas */}
       <div
         style={{
           bottom: `${bottomPct}%`,
@@ -48,7 +48,7 @@ export default function CountdownSlide() {
           {items.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col items-center justify-center rounded-[3cqw] border border-white/80 bg-white/85 py-[3.2cqw] shadow-[0_6px_20px_rgba(29,52,97,0.18)] backdrop-blur-md"
+              className="flex flex-col items-center justify-center py-[1cqw]"
             >
               <span className="font-elegant text-[7.2cqw] font-bold leading-tight tabular-nums text-[#1d3461]">
                 {String(item.value).padStart(2, "0")}
