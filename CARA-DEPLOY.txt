@@ -1,0 +1,69 @@
+=====================================================
+ CARA DEPLOY & EDIT — UNDANGAN CELESTIAL BLUE
+ The Wedding of Maestro & Farida — Sabtu, 10 Juli 2027
+=====================================================
+
+DI PROYEK INI ADA 2 MACAM ZIP — JANGAN TERTUKAR:
+
+1) celestial-blue.zip (±225 KB, 30 file)
+   → INI SATU-SATUNYA FILE YANG DI-UPLOAD KE CLOUDFLARE PAGES.
+   → Isinya website "jadi" (hasil build) + _worker.js (API database).
+   → Sudah dites end-to-end: halaman & semua API berfungsi.
+
+2) celestial-blue-full.zip (semua folder)
+   → SOURCE CODE lengkap (src/, prisma/, deploy/, pages-dist/, qa/,
+     scripts/ + semua file config). BUKAN untuk di-upload ke Cloudflare.
+   → Dipakai untuk: edit isi undangan, backup, atau push ke GitHub.
+
+=====================================================
+ CARA DEPLOY (PALING GAMPANG — DRAG & DROP)
+=====================================================
+
+ 1. Buat database Turso (gratis):
+      turso db create undangan-celestial --location sin
+      turso db show undangan-celestial --url     -> DATABASE_URL
+      turso db tokens create undangan-celestial  -> DATABASE_AUTH_TOKEN
+
+    Tabel Guest & Rsvp dibuat OTOMATIS saat request pertama
+    (tidak perlu migrasi/manual apa pun).
+
+ 2. Cloudflare dashboard -> Workers & Pages -> Create -> Pages
+    -> "Upload assets" -> drag file celestial-blue.zip -> Deploy.
+
+ 3. Settings -> Variables & Secrets (isi untuk Production & Preview):
+      DATABASE_URL         = libsql://....turso.io
+      DATABASE_AUTH_TOKEN  = (token dari langkah 1)
+    Setelah diisi -> "Create a new deployment" (upload zip lagi).
+
+ 4. Selesai! Alamat yang dipakai:
+      Undangan    : https://<domain>/?to=<kode-tamu>
+      Kelola tamu : https://<domain>/?manage
+                    (tambah tamu -> dapat kode -> bagikan link)
+
+=====================================================
+ GANTI ISI UNDANGAN (MUSIK, MAPS, TANGGAL, REKENING)
+=====================================================
+
+ - Semua pengaturan ada di: src/lib/config.ts (ada komentarnya).
+ - Setelah edit, rebuild zip deploy:
+       bash scripts/make-pages-zip.sh
+   (butuh Node.js terpasang; hasil menimpa download/celestial-blue.zip)
+ - Upload ulang zip yang baru -> Create a new deployment.
+
+ JALANKAN DI KOMPUTER SENDIRI (opsional):
+       npm install  ->  npm run dev  ->  buka http://localhost:3000
+
+=====================================================
+ CATATAN PENTING
+=====================================================
+
+ - folder node_modules/ TIDAK ikut di dalam zip. Itu NORMAL —
+   jalankan `npm install` sekali, folder itu terbentuk sendiri.
+   Bukan file hilang; website tetap bisa di-deploy.
+ - file .env (isiantara lokal) juga tidak ikut; yang ada .env.example
+   sebagai contoh. Di Cloudflare cukup isi 2 variabel di langkah 3.
+ - Typo di gambar: SLIDE6.jpg tertulis "Sabtu, 10 Juli 2026".
+   Itu gambar di repo GitHub kamu (aset-memoraa), bukan kode website.
+   Perbaiki gambarnya di repo itu -> website otomatis ikut yang baru
+   tanpa deploy ulang.
+ - Data RSVP & daftar tamu tersimpan di Turso (aman, tidak hilang).

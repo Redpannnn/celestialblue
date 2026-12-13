@@ -1,0 +1,36 @@
+# deps
+/node_modules
+
+# next
+/.next/
+/out/
+next-env.d.ts
+
+# build opennext
+/.open-next/
+wrangler.toml
+.wrangler/
+
+# database lokal (development)
+/db/*.db
+/db/*.db-journal
+/db/*.db-shm
+/db/*.db-wal
+
+# env
+.env
+.env*.local
+
+# folder sandbox (bukan bagian dari repo)
+/aset-check
+/download
+/upload
+/skills
+/scripts
+
+# misc
+.DS_Store
+*.tsbuildinfo
+
+# zcode sites deploy
+/.zcode-site/

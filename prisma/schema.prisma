@@ -1,0 +1,31 @@
+// Cermin struktur tabel untuk tooling Prisma (db push / studio) di development.
+//
+// CATATAN PENTING: runtime aplikasi TIDAK memakai Prisma client — melainkan
+// @libsql/client langsung (lihat src/lib/db.ts) supaya kompatibel penuh dengan
+// Turso + Cloudflare. Tabel dibuat otomatis saat request pertama (self-healing),
+// jadi tidak perlu prisma migrate saat deploy. Schema ini hanya mirror.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id        String   @id
+  code      String   @unique
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Rsvp {
+  id         String   @id
+  name       String
+  attendance String // "hadir" | "tidak" | "ragu"
+  count      Int      @default(1)
+  message    String?
+  createdAt  DateTime @default(now())
+}
